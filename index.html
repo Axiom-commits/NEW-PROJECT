@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>JARVIS | Personal Assistant</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="JARVIS home"><span class="brand-mark">J</span><span>J.A.R.V.I.S</span></a>
+    <div class="system-state"><i></i><span id="systemState">SYSTEM READY</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">PERSONAL ASSISTANT · PHASE 1</p>
+      <h1>At your service.</h1>
+      <p class="muted">Voice and text assistant for your device.</p>
+      <div class="core-wrap">
+        <div class="core-ring ring-one"></div>
+        <div class="core-ring ring-two"></div>
+        <div class="core"><span>J</span></div>
+      </div>
+      <p id="listenStatus" class="listen-status" aria-live="polite">JARVIS is standing by.</p>
+      <button id="micButton" class="mic-button" type="button"><span>🎙</span> TALK TO JARVIS</button>
+      <p class="hint">Tap the microphone and allow browser microphone access.</p>
+    </section>
+
+    <section class="panel chat-panel">
+      <div class="panel-heading">
+        <div><p class="eyebrow">LIVE SESSION</p><h2>Conversation</h2></div>
+        <button id="clearButton" class="quiet-button" type="button">Clear</button>
+      </div>
+      <div id="messages" class="messages" role="log" aria-live="polite">
+        <div class="message assistant"><span class="speaker">JARVIS</span><p>Hello. I am online and ready. Try asking for the time, date, or help.</p></div>
+      </div>
+      <form id="chatForm" class="composer">
+        <label class="sr-only" for="messageInput">Message JARVIS</label>
+        <input id="messageInput" type="text" autocomplete="off" placeholder="Type a message or command…">
+        <button type="submit">SEND</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">QUICK COMMANDS</p>
+      <div class="command-grid">
+        <button class="command-button" data-command="What time is it?">TIME</button>
+        <button class="command-button" data-command="What is today's date?">DATE</button>
+        <button class="command-button" data-command="Open YouTube">YOUTUBE</button>
+        <button class="command-button" data-command="Open Google">GOOGLE</button>
+        <button class="command-button" data-command="Tell me what you can do">HELP</button>
+        <button class="command-button" data-command="What is your system status?">STATUS</button>
+      </div>
+    </section>
+
+    <section class="panel system-panel">
+      <p class="eyebrow">SYSTEM DIAGNOSTICS</p>
+      <div class="diagnostic"><span>Interface</span><strong class="good">ONLINE</strong></div>
+      <div class="diagnostic"><span>Speech output</span><strong id="speechState">Checking…</strong></div>
+      <div class="diagnostic"><span>Voice recognition</span><strong id="recognitionState">Checking…</strong></div>
+      <div class="diagnostic"><span>AI connection</span><strong id="aiState">NOT CONFIGURED</strong></div>
+      <p class="footnote">This browser prototype can speak and handle basic device-safe commands. Full phone control requires a native Android app and permissions.</p>
+    </section>
+    <footer>JARVIS PERSONAL ASSISTANT <span>·</span> BUILT FOR YOUR DEVICE</footer>
+  </main>
+</body>
+</html>
