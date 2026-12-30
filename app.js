@@ -45,7 +45,7 @@
 
   async function askAI(text) {
     try {
-      const response = await fetch("/api/chat", {
+      const response = await fetch("https://jarvi-ai-backend.hmy38702.workers.dev", {
         method: "POST",
         headers: {"Content-Type":"application/json"},
         body: JSON.stringify({message:text})
