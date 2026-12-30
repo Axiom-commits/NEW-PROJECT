@@ -64,12 +64,19 @@
     if (!clean) return;
     addMessage("YOU", clean);
     status.textContent = "JARVIS is thinking…";
-    const basic = localReply(clean);
-    const answer = basic || await askAI(clean) || "I can handle basic commands now. To enable full AI conversations, configure the optional server API key described in README.md.";
-    addMessage("JARVIS", answer);
-    speak(answer);
-    status.textContent = "JARVIS is standing by.";
+    let answer;
+
+if (clean.toLowerCase().startsWith("remember that ")) {
+  try {
+    await saveMemory(clean.substring(14));
+    answer = "I have saved that information in my memory.";
+  } catch (error) {
+    answer = "I couldn't save that memory: " + error.message;
   }
+} else {
+  const basic = localReply(clean);
+  answer = basic || await askAI(clean) || "I cannot answer right now.";
+}
 
   $("chatForm").addEventListener("submit", (event) => {
     event.preventDefault();
